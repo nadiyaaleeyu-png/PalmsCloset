@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Stylo - AI Fashion Wardrobe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- ============================== -->
+    <!-- TOP NAVIGATION                 -->
+    <!-- ============================== -->
+    <header class="top-nav" role="banner">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="logo" aria-label="Stylo Home">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 5 C25 5 30 10 30 15 C30 20 25 25 20 25 C15 25 10 20 10 15 C10 10 15 5 20 5Z" stroke="#FFB6A0" stroke-width="2.5" />
+                        <path d="M20 25 C25 25 30 30 30 35 C30 37 25 38 20 38 C15 38 10 37 10 35 C10 30 15 25 20 25Z" stroke="#FFB6A0" stroke-width="2.5" />
+                        <path d="M15 20 L25 20" stroke="#FFB6A0" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M12 30 L28 30" stroke="#FFB6A0" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                    <span class="logo-text">Stylo</span>
+                </a>
+            </div>
+            <div class="nav-center">
+                <div class="search-container" role="search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Search wardrobe, outfits..." aria-label="Search" />
+                    <button class="search-clear" aria-label="Clear search">&times;</button>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-profile-btn" aria-label="Profile" data-page="profile">
+                    <div class="profile-avatar" style="background: linear-gradient(135deg, #FFB6A0, #FF8A7A);">
+                        <span class="avatar-initials">A</span>
+                    </div>
+                    <span class="notification-dot" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================== -->
+    <!-- MAIN CONTENT                   -->
+    <!-- ============================== -->
+    <main class="main-content" role="main">
+
+        <!-- ----- HOME PAGE ----- -->
+        <section class="page active" id="page-home" data-page="home">
+            <div class="page-content">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <h1 class="welcome-title">Good Morning, <span class="username-display">Alex</span>! 👋</h1>
+                    <p class="welcome-subtitle">You have <span class="stat-count" data-stat="items">42</span> items in your wardrobe</p>
+                </div>
+
+                <!-- Daily Outfit Card -->
+                <div class="daily-outfit-card card">
+                    <div class="daily-outfit-image" style="background: linear-gradient(135deg, #E8D5D0, #D4C4C0);">
+                        <div class="daily-outfit-label">✨ Daily Pick</div>
+                        <div class="daily-outfit-content">
+                            <h3>Modern Minimalist</h3>
+                            <p>White silk blouse • Tailored trousers • Leather loafers</p>
+                            <button class="btn btn-primary btn-try-on">Try This Style →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="quick-action-btn" data-action="add-item">
+                        <span class="quick-action-icon">✚</span>
+                        <span>Add Item</span>
+                    </button>
+                    <button class="quick-action-btn" data-action="create-outfit">
+                        <span class="quick-action-icon">✦</span>
+                        <span>Create Outfit</span>
+                    </button>
+                </div>
+
+                <!-- AI Suggestions -->
+                <div class="section-header">
+                    <h2 class="section-title">✨ AI Suggestions</h2>
+                    <button class="section-view-all">View All →</button>
+                </div>
+                <div class="suggestions-carousel">
+                    <div class="carousel-track" id="suggestions-track">
+                        <!-- Items rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Recent Outfits -->
+                <div class="section-header">
+                    <h2 class="section-title">👗 Recent Outfits</h2>
+                    <button class="section-view-all" data-page="outfits">View All →</button>
+                </div>
+                <div class="outfits-grid recent-grid" id="recent-outfits">
+                    <!-- Items rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ----- OUTFITS PAGE ----- -->
+        <section class="page" id="page-outfits" data-page="outfits">
+            <div class="page-content">
+                <div class="page-header">
+                    <h2 class="page-title">Outfits</h2>
+                    <button class="btn-icon" id="create-outfit-btn" aria-label="Create outfit">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tab-bar" role="tablist">
+                    <button class="tab-btn active" data-tab="ai-suggestions" role="tab" aria-selected="true">AI Suggestions</button>
+                    <button class="tab-btn" data-tab="my-outfits" role="tab" aria-selected="false">My Outfits</button>
+                    <button class="tab-btn" data-tab="collections" role="tab" aria-selected="false">Collections</button>
+                </div>
+
+                <!-- Tab Content: AI Suggestions -->
+                <div class="tab-content active" id="tab-ai-suggestions">
+                    <div class="outfits-grid" id="ai-outfits-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Tab Content: My Outfits -->
+                <div class="tab-content" id="tab-my-outfits">
+                    <div class="outfits-grid" id="my-outfits-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Tab Content: Collections -->
+                <div class="tab-content" id="tab-collections">
+                    <div class="collections-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----- CLOSET PAGE ----- -->
+        <section class="page" id="page-closet" data-page="closet">
+            <div class="page-content">
+                <div class="page-header">
+                    <h2 class="page-title">My Closet</h2>
+                    <button class="btn-icon" id="add-item-btn" aria-label="Add item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="filter-scroll">
+                    <button class="filter-chip active" data-filter="all">All</button>
+                    <button class="filter-chip" data-filter="tops">Tops</button>
+                    <button class="filter-chip" data-filter="bottoms">Bottoms</button>
+                    <button class="filter-chip" data-filter="dresses">Dresses</button>
+                    <button class="filter-chip" data-filter="outerwear">Outerwear</button>
+                    <button class="filter-chip" data-filter="shoes">Shoes</button>
+                    <button class="filter-chip" data-filter="accessories">Accessories</button>
+                </div>
+
+                <!-- Closet Grid -->
+                <div class="closet-grid" id="closet-grid">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Empty State (hidden by default) -->
+                <div class="empty-state" id="closet-empty" style="display:none;">
+                    <div class="empty-icon">👕</div>
+                    <h3>Your wardrobe is empty</h3>
+                    <p>Start building your digital closet by adding your favorite pieces.</p>
+                    <button class="btn btn-primary" id="empty-add-btn">Add Your First Item</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----- AI STYLIST PAGE ----- -->
+        <section class="page" id="page-ai" data-page="ai">
+            <div class="page-content ai-stylist-page">
+                <div class="page-header">
+                    <h2 class="page-title">🤖 AI Stylist</h2>
+                    <button class="btn-icon" aria-label="History">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Chat Container -->
+                <div class="chat-container" id="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-message ai-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-bubble">
+                                <p>Hi! I'm your personal stylist. How can I help you today?</p>
+                                <p class="message-sub">I can help with outfit recommendations, color matching, or styling advice.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions-chat">
+                        <button class="quick-chat-btn" data-prompt="What outfit works for a casual Friday?">☀️ Casual Friday</button>
+                        <button class="quick-chat-btn" data-prompt="Help me style for a date night">🌙 Date Night</button>
+                        <button class="quick-chat-btn" data-prompt="What colors go well together?">🎨 Color Advice</button>
+                        <button class="quick-chat-btn" data-prompt="Suggest a work-appropriate outfit">💼 Work Style</button>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chat-input" placeholder="Ask your stylist..." />
+                        <button class="chat-send-btn" id="chat-send-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----- PROFILE PAGE ----- -->
+        <section class="page" id="page-profile" data-page="profile">
+            <div class="page-content">
+                <div class="profile-header">
+                    <div class="profile-avatar-large" style="background: linear-gradient(135deg, #FFB6A0, #FF8A7A);">
+                        <span class="avatar-initials-large">A</span>
+                    </div>
+                    <h2 class="profile-name">Alex Chen</h2>
+                    <p class="profile-bio">Fashion enthusiast • Minimalist style</p>
+                    <button class="btn btn-secondary btn-edit-profile">Edit Profile</button>
+                </div>
+
+                <!-- Stats -->
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-stat="items">42</span>
+                        <span class="stat-label">Items</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-stat="outfits">12</span>
+                        <span class="stat-label">Outfits</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-stat="favorites">25</span>
+                        <span class="stat-label">Favorites</span>
+                    </div>
+                </div>
+
+                <!-- Preferences -->
+                <div class="preferences-section">
+                    <h3 class="preferences-title">🎯 Style Preferences</h3>
+                    <div class="preference-tags">
+                        <span class="pref-tag">Minimalist</span>
+                        <span class="pref-tag">Classic</span>
+                        <span class="pref-tag">Neutral</span>
+                        <span class="pref-tag">Tailored</span>
+                        <span class="pref-tag">Modern</span>
+                    </div>
+                </div>
+
+                <div class="preferences-section">
+                    <h3 class="preferences-title">🎨 Favorite Colors</h3>
+                    <div class="color-swatches">
+                        <span class="color-swatch" style="background:#2C2C2C;"></span>
+                        <span class="color-swatch" style="background:#F5F5F5;border:1px solid #ddd;"></span>
+                        <span class="color-swatch" style="background:#8B7355;"></span>
+                        <span class="color-swatch" style="background:#C4A882;"></span>
+                        <span class="color-swatch" style="background:#FFB6A0;"></span>
+                    </div>
+                </div>
+
+                <!-- Saved Outfits -->
+                <div class="preferences-section">
+                    <h3 class="preferences-title">👗 Saved Outfits</h3>
+                    <div class="saved-outfits-grid" id="saved-outfits-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================== -->
+    <!-- BOTTOM NAVIGATION              -->
+    <!-- ============================== -->
+    <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home" aria-label="Home">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1" />
+            </svg>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-page="outfits" aria-label="Outfits">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+            </svg>
+            <span class="nav-label">Outfits</span>
+        </button>
+        <button class="nav-item" data-page="closet" aria-label="Closet">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span class="nav-label">Closet</span>
+        </button>
+        <button class="nav-item" data-page="ai" aria-label="AI Stylist">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+            </svg>
+            <span class="nav-label">AI Stylist</span>
+        </button>
+        <button class="nav-item" data-page="profile" aria-label="Profile">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span class="nav-label">Profile</span>
+        </button>
+    </nav>
+
+    <!-- ============================== -->
+    <!-- FLOATING ACTION BUTTON         -->
+    <!-- ============================== -->
+    <div class="fab-container">
+        <button class="fab-main" aria-label="Quick actions">
+            <span class="fab-icon">✚</span>
+        </button>
+        <div class="fab-actions">
+            <button class="fab-action" data-action="add-item">
+                <span class="fab-action-icon">👕</span>
+                <span class="fab-action-label">Add Item</span>
+            </button>
+            <button class="fab-action" data-action="create-outfit">
+                <span class="fab-action-icon">✨</span>
+                <span class="fab-action-label">Create Outfit</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- MODALS / DRAWERS               -->
+    <!-- ============================== -->
+
+    <!-- Add Item Drawer -->
+    <div class="drawer-overlay" id="add-item-drawer">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3>Add New Item</h3>
+                <button class="drawer-close">&times;</button>
+            </div>
+            <form class="drawer-form" id="add-item-form">
+                <div class="form-group upload-area" id="upload-area">
+                    <div class="upload-placeholder">
+                        <span class="upload-icon">📸</span>
+                        <p>Tap to upload photo</p>
+                        <span class="upload-hint">PNG, JPG up to 5MB</span>
+                    </div>
+                    <input type="file" id="image-upload" accept="image/*" hidden />
+                </div>
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" placeholder="e.g., White Cotton T-Shirt" required />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-category">Category</label>
+                        <select id="item-category">
+                            <option value="tops">Tops</option>
+                            <option value="bottoms">Bottoms</option>
+                            <option value="dresses">Dresses</option>
+                            <option value="outerwear">Outerwear</option>
+                            <option value="shoes">Shoes</option>
+                            <option value="accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-color">Color</label>
+                        <input type="text" id="item-color" placeholder="e.g., White" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-brand">Brand</label>
+                        <input type="text" id="item-brand" placeholder="e.g., Zara" />
+                    </div>
+                    <div class="form-group">
+                        <label for="item-season">Season</label>
+                        <select id="item-season">
+                            <option value="all">All Seasons</option>
+                            <option value="spring">Spring</option>
+                            <option value="summer">Summer</option>
+                            <option value="fall">Fall</option>
+                            <option value="winter">Winter</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="item-occasion">Occasion</label>
+                    <select id="item-occasion">
+                        <option value="casual">Casual</option>
+                        <option value="work">Work</option>
+                        <option value="evening">Evening</option>
+                        <option value="active">Active</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Add to Closet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ============================== -->
+    <!-- SCRIPTS                        -->
+    <!-- ============================== -->
+    <script src="script.js"></script>
+</body>
+</html>
